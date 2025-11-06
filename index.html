@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wilangan Basa Jawa - Kelas VIII</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input, textarea, .display-input, .jawaban-input {
+            -webkit-user-select: text;
+            -khtml-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #666;
+            --jawa-gold: #FFD700;
+            --jawa-orange: #FF8C00;
+            --jawa-brown: #8B4513;
+            --jawa-cream: #FFF8DC;
+            --jawa-green: #2E8B57;
+            --jawa-red: #B22222;
+            --mobile-keyboard-height: 55vh;
+        }
+
+        html {
+            touch-action: manipulation;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* LAYER STYLES */
+        .layer {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .layer.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PAMBUKA STYLES */
+        .pambuka-content {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+        }
+
+        .logo {
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            font-size: 3.5em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .pambuka-content h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .pambuka-content h2 {
+            font-size: 1.6em;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .creator-info {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .creator-info p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        /* BUTTON STYLES */
+        .next-btn, .back-btn, .game-option-btn, .check-btn, .submit-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 50px;
+        }
+
+        .next-btn, .game-option-btn, .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .next-btn:hover, .game-option-btn:hover, .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .back-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .check-btn {
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .check-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        /* MENU STYLES */
+        .menu-content {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            max-width: 1000px;
+            width: 90%;
+        }
+
+        .menu-content h1 {
+            font-size: 2.2em;
+            margin-bottom: 35px;
+            color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+
+        .menu-icon {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .menu-item h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .menu-item p {
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+
+        /* CONTENT WRAPPER */
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .content-wrapper h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        /* GLADHEN STYLES */
+        .gladhen-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gladhen-info {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .input-options {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .input-option-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--primary);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            flex: 1;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .input-option-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .input-option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .soal-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .soal-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            scroll-margin-top: 20px;
+        }
+
+        .soal-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .soal-content {
+            padding: 25px;
+        }
+
+        .soal-content p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .jawaban-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .display-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            background: white;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            white-space: nowrap;
+            min-width: 200px;
+        }
+
+        .jawaban-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            background: white;
+            min-height: 50px;
+            min-width: 200px;
+            display: none;
+        }
+
+        .jawaban-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .keyboard-toggle {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 50px;
+            display: none;
+        }
+
+        .keyboard-toggle:hover {
+            background: var(--primary-dark);
+        }
+
+        .keyboard-toggle.visible {
+            display: flex;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            width: 100%;
+        }
+
+        .feedback-correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .gladhen-result {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .score-display {
+            margin: 20px 0;
+        }
+
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* KEYBOARD STYLES - OPTIMIZED FOR MOBILE */
+        .keyboard-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+
+        .keyboard-overlay.active {
+            display: flex;
+        }
+
+        .keyboard-container {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+            max-height: var(--mobile-keyboard-height);
+            overflow-y: auto;
+            padding: 15px;
+            position: relative;
+            border: 3px solid var(--jawa-gold);
+        }
+
+        .keyboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .keyboard-header h3 {
+            color: var(--jawa-gold);
+            font-size: 1.3em;
+        }
+
+        .keyboard-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9em;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+
+        .tab-btn.active {
+            background: var(--jawa-gold);
+            color: var(--jawa-brown);
+        }
+
+        .keyboard-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            font-size: 1.2em;
+            color: white;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 50%;
+        }
+
+        .keyboard-tab-content {
+            display: none;
+        }
+
+        .keyboard-tab-content.active {
+            display: block;
+        }
+
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .keyboard-key {
+            background: linear-gradient(135deg, #FFF8DC, #F5DEB3);
+            border: 2px solid #D2B48C;
+            border-radius: 10px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.1em;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            touch-action: manipulation;
+        }
+
+        .keyboard-key::after {
+            content: attr(data-key);
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .keyboard-key::before {
+            content: attr(data-name);
+            font-size: 0.6em;
+            color: var(--jawa-brown);
+            position: absolute;
+            top: 4px;
+            left: 6px;
+        }
+
+        .nglegena-key {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-color: #A5D6A7;
+        }
+
+        .pasangan-key {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border-color: #90CAF9;
+        }
+
+        .sandhangan-key {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-color: #FFCC80;
+        }
+
+        .angka-key {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            border-color: #CE93D8;
+        }
+
+        .keyboard-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .keyboard-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            min-height: 50px;
+        }
+
+        .keyboard-btn.space {
+            flex: 3;
+            background: linear-gradient(135deg, #FFF8DC, #F5DEB3);
+            color: var(--jawa-brown);
+        }
+
+        .keyboard-btn.backspace {
+            background: linear-gradient(135deg, #FF8C00, #FF4500);
+            color: white;
+        }
+
+        .keyboard-btn.enter {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+        }
+
+        /* COMPETENCY STYLES */
+        .competency-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .competency-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .competency-card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* PROFILE STYLES */
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* PANDOM STYLES */
+        .pandom-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pandom-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        /* MATERI STYLES */
+        .materi-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .materi-section {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .wilangan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+        }
+
+        .wilangan-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .angka-jawa {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .angka-latin {
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        /* DOLANAN STYLES */
+        .game-info {
+            text-align: center;
+            padding: 30px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .layer {
+                padding: 15px;
+                align-items: flex-start;
+                min-height: calc(100vh - 30px);
+            }
+            
+            .pambuka-content, .menu-content, .content-wrapper {
+                padding: 25px 20px;
+                width: 95%;
+                margin: 10px 0;
+            }
+            
+            .pambuka-content h1 {
+                font-size: 2em;
+            }
+            
+            .menu-content h1, .content-wrapper h1 {
+                font-size: 1.8em;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .menu-item {
+                padding: 20px 15px;
+                min-height: 150px;
+            }
+            
+            .menu-icon {
+                font-size: 2.5em;
+            }
+            
+            .input-options {
+                flex-direction: column;
+            }
+            
+            .input-option-btn {
+                min-width: 100%;
+            }
+            
+            .jawaban-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .display-input, .jawaban-input {
+                min-width: 100%;
+                order: 1;
+            }
+            
+            .keyboard-toggle {
+                order: 2;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .check-btn {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .keyboard-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            
+            .keyboard-key {
+                min-height: 45px;
+                padding: 10px 3px;
+            }
+            
+            .keyboard-key::after {
+                font-size: 1.1em;
+            }
+            
+            .keyboard-container {
+                padding: 12px;
+                max-height: 60vh;
+            }
+            
+            .keyboard-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .keyboard-tabs {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .tab-btn {
+                padding: 6px 12px;
+                font-size: 0.8em;
+                min-width: 70px;
+            }
+            
+            .keyboard-controls {
+                gap: 8px;
+            }
+            
+            .keyboard-btn {
+                padding: 12px 8px;
+                font-size: 0.85em;
+                min-height: 45px;
+            }
+            
+            .soal-content {
+                padding: 20px;
+            }
+            
+            .soal-header {
+                padding: 12px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --mobile-keyboard-height: 65vh;
+            }
+            
+            .pambuka-content, .menu-content, .content-wrapper {
+                padding: 20px 15px;
+            }
+            
+            .pambuka-content h1 {
+                font-size: 1.8em;
+            }
+            
+            .logo-icon {
+                font-size: 3em;
+            }
+            
+            .menu-content h1, .content-wrapper h1 {
+                font-size: 1.6em;
+            }
+            
+            .keyboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .keyboard-key {
+                min-height: 40px;
+                padding: 8px 2px;
+            }
+            
+            .keyboard-key::after {
+                font-size: 1em;
+            }
+            
+            .keyboard-container {
+                padding: 10px;
+                max-height: 70vh;
+            }
+            
+            .next-btn, .back-btn, .game-option-btn, .check-btn, .submit-btn {
+                padding: 12px 20px;
+                font-size: 1em;
+                min-height: 45px;
+            }
+        }
+
+        /* Scrollbar styling */
+        .content-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .content-wrapper::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .keyboard-container::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .keyboard-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .keyboard-container::-webkit-scrollbar-thumb {
+            background: var(--jawa-gold);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- LAYER 1: PAMBUKA -->
+    <div id="pambuka" class="layer active">
+        <div class="pambuka-content">
+            <div class="logo">
+                <div class="logo-icon">ꦮꦶꦭꦔꦤ꧀</div>
+            </div>
+            <h1>Wilangan Basa Jawa</h1>
+            <h2>Kelas VIII</h2>
+            <div class="creator-info">
+                <p>Dening:</p>
+                <p><strong>Adjihad Fachrul Al Fajri</strong></p>
+                <p>24020230028</p>
+            </div>
+            <button class="next-btn" onclick="showLayer('menu')">
+                <i class="fas fa-play"></i> Mulai Petualangan
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 2: MENU -->
+    <div id="menu" class="layer">
+        <div class="menu-content">
+            <h1><i class="fas fa-compass"></i> MENU UTAMA</h1>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showLayer('kompetensi')">
+                    <div class="menu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Kompetensi</h3>
+                    <p>KI, KD, lan Indikator</p>
+                </div>
+                <div class="menu-item" onclick="showLayer('profil')">
+                    <div class="menu-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Profil</h3>
+                    <p>Dosen & Mahasiswa</p>
+                </div>
+                <div class="menu-item" onclick="showLayer('pandom')">
+                    <div class="menu-icon"><i class="fas fa-info-circle"></i></div>
+                    <h3>Pandom</h3>
+                    <p>Katrangan Media</p>
+                </div>
+                <div class="menu-item" onclick="showLayer('materi')">
+                    <div class="menu-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Materi</h3>
+                    <p>Aksara & Wilangan</p>
+                </div>
+                <div class="menu-item" onclick="showLayer('dolanan')">
+                    <div class="menu-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Dolanan</h3>
+                    <p>Game Interaktif</p>
+                </div>
+                <div class="menu-item" onclick="showLayer('gladhen')">
+                    <div class="menu-icon"><i class="fas fa-pencil-alt"></i></div>
+                    <h3>Gladhen</h3>
+                    <p>Latihan Soal</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('pambuka')">
+                <i class="fas fa-home"></i> Kembali
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 3: KOMPETENSI -->
+    <div id="kompetensi" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-graduation-cap"></i> KOMPETENSI</h1>
+            <div class="competency-content">
+                <div class="competency-card">
+                    <h2>KOMPETENSI INTI</h2>
+                    <p>Peserta didik mampu menyampaikan gagasan, pikiran, pandangan, arahan atau pesan untuk berbagai tujuan dalam bentuk tulisan pada topik aksara Jawa yang memuat angka jawa.</p>
+                </div>
+                <div class="competency-card">
+                    <h2>KOMPETENSI DASAR</h2>
+                    <p>Transliterasi kalimat beraksara Jawa yang memuat angka Jawa.</p>
+                </div>
+                <div class="competency-card">
+                    <h2>INDIKATOR</h2>
+                    <p>Setelah pembelajaran peserta didik mampu menulis kalimat sederhana berhuruf latin ke dalam aksara jawa yang memuat angka jawa dengan tepat.</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 4: PROFIL -->
+    <div id="profil" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-user-tie"></i> PROFIL</h1>
+            <div class="profile-content">
+                <div class="profile-card">
+                    <h2>DOSEN PEMBIMBING</h2>
+                    <p><strong>Dr Nurhidayati S.Pd., M.Hum.</strong></p>
+                    <p>Pembimbing Media Pembelajaran</p>
+                    <p>Universitas Negeri Yogyakarta</p>
+                </div>
+                <div class="profile-card">
+                    <h2>MAHASISWA PANGIRIPA MEDIA</h2>
+                    <p><strong>Adjihad Fachrul Al Fajri</strong></p>
+                    <p>NIM: 24020230028</p>
+                    <p>Program Studi Pendidikan Bahasa Daerah</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 5: PANDOM -->
+    <div id="pandom" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-info-circle"></i> PANDOM</h1>
+            <div class="pandom-content">
+                <div class="pandom-card">
+                    <h2>Katrangan Media</h2>
+                    <p>Media pasinaon menika kanggé sinau Aksara Jawa lan Wilangan kanggé siswa kelas VIII.</p>
+                    <p>Media menika ngandhut materi, dolanan, lan gladen kanggé ngingkat katerampilan maos lan nyerat Aksara Jawa.</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 6: MATERI -->
+    <div id="materi" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-book-open"></i> MATERI</h1>
+            <div class="materi-content">
+                <div class="materi-section">
+                    <h2>Wilangan (Angka Jawa)</h2>
+                    <div class="wilangan-grid">
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧐</div>
+                            <div class="angka-latin">0 - nul</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧑</div>
+                            <div class="angka-latin">1 - siji</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧒</div>
+                            <div class="angka-latin">2 - loro</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧓</div>
+                            <div class="angka-latin">3 - telu</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧔</div>
+                            <div class="angka-latin">4 - papat</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧕</div>
+                            <div class="angka-latin">5 - lima</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧖</div>
+                            <div class="angka-latin">6 - enem</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧗</div>
+                            <div class="angka-latin">7 - pitu</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧘</div>
+                            <div class="angka-latin">8 - wolu</div>
+                        </div>
+                        <div class="wilangan-card">
+                            <div class="angka-jawa">꧙</div>
+                            <div class="angka-latin">9 - sanga</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 7: DOLANAN -->
+    <div id="dolanan" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-gamepad"></i> DOLANAN</h1>
+            <div class="game-info">
+                <p>Game interaktif untuk belajar Aksara Jawa akan segera hadir!</p>
+                <p>Sedang dalam pengembangan...</p>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYER 8: GLADHEN -->
+    <div id="gladhen" class="layer">
+        <div class="content-wrapper">
+            <h1><i class="fas fa-pencil-alt"></i> GLADHEN</h1>
+            <div class="gladhen-container">
+                <div class="gladhen-info">
+                    <h2><i class="fas fa-info-circle"></i> Petunjuk</h2>
+                    <p>Baca kalimat/paragraf dengan seksama, kemudian tulis jawaban dalam <strong>Aksara Jawa</strong> pada kolom yang tersedia.</p>
+                    
+                    <div class="input-options">
+                        <button class="input-option-btn active" onclick="setInputMode('keyboard')">
+                            <i class="fas fa-keyboard"></i> Keyboard Biasa
+                        </button>
+                        <button class="input-option-btn" onclick="setInputMode('jawa')">
+                            <i class="fas fa-font"></i> Keyboard Aksara Jawa
+                        </button>
+                    </div>
+                    
+                    <p id="input-mode-info">Mode: Menggunakan keyboard biasa. Ketik langsung di kolom jawaban.</p>
+                </div>
+
+                <div class="soal-container">
+                    <!-- SOAL 1 -->
+                    <div class="soal-card" id="soal1">
+                        <div class="soal-header">
+                            <span class="soal-number">Soal 1</span>
+                            <span class="soal-point">Nilai: 10</span>
+                        </div>
+                        <div class="soal-content">
+                            <p>Ibu tumbas <strong>5</strong> kilogram beras, <strong>3</strong> kilogram gula, lan <strong>2</strong> kilogram tepung.</p>
+                            <div class="jawaban-container">
+                                <input type="text" class="jawaban-input" id="jawabanInput1" placeholder="Ketik jawaban di sini...">
+                                <div class="display-input" id="displayInput1">Tulis jawaban di sini...</div>
+                                <button class="keyboard-toggle" id="keyboardToggle1" onclick="showKeyboard('displayInput1')">
+                                    <i class="fas fa-font"></i> Gunakan Keyboard Aksara Jawa
+                                </button>
+                                <button class="check-btn" onclick="checkAnswer(1)">
+                                    <i class="fas fa-check"></i> Periksa
+                                </button>
+                            </div>
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 2 -->
+                    <div class="soal-card" id="soal2">
+                        <div class="soal-header">
+                            <span class="soal-number">Soal 2</span>
+                            <span class="soal-point">Nilai: 10</span>
+                        </div>
+                        <div class="soal-content">
+                            <p>Bapak nduwe <strong>15</strong> pitik. dina iki, pitike bapak ngendhog <strong>7</strong></p>
+                            <div class="jawaban-container">
+                                <input type="text" class="jawaban-input" id="jawabanInput2" placeholder="Ketik jawaban di sini...">
+                                <div class="display-input" id="displayInput2">Tulis jawaban di sini...</div>
+                                <button class="keyboard-toggle" id="keyboardToggle2" onclick="showKeyboard('displayInput2')">
+                                    <i class="fas fa-font"></i> Gunakan Keyboard Aksara Jawa
+                                </button>
+                                <button class="check-btn" onclick="checkAnswer(2)">
+                                    <i class="fas fa-check"></i> Periksa
+                                </button>
+                            </div>
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 3 -->
+                    <div class="soal-card" id="soal3">
+                        <div class="soal-header">
+                            <span class="soal-number">Soal 3</span>
+                            <span class="soal-point">Nilai: 10</span>
+                        </div>
+                        <div class="soal-content">
+                            <p>Ing perpustakaan, ana <strong>25</strong> buku crita, <strong>18</strong> buku ilmu, lan <strong>12</strong> buku komik.</p>
+                            <div class="jawaban-container">
+                                <input type="text" class="jawaban-input" id="jawabanInput3" placeholder="Ketik jawaban di sini...">
+                                <div class="display-input" id="displayInput3">Tulis jawaban di sini...</div>
+                                <button class="keyboard-toggle" id="keyboardToggle3" onclick="showKeyboard('displayInput3')">
+                                    <i class="fas fa-font"></i> Gunakan Keyboard Aksara Jawa
+                                </button>
+                                <button class="check-btn" onclick="checkAnswer(3)">
+                                    <i class="fas fa-check"></i> Periksa
+                                </button>
+                            </div>
+                            <div class="feedback" id="feedback3"></div>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 4 -->
+                    <div class="soal-card" id="soal4">
+                        <div class="soal-header">
+                            <span class="soal-number">Soal 4</span>
+                            <span class="soal-point">Nilai: 10</span>
+                        </div>
+                        <div class="soal-content">
+                            <p>Budi bali sekolah jam <strong>15.45</strong> amerga ana pramuka</p>
+                            <div class="jawaban-container">
+                                <input type="text" class="jawaban-input" id="jawabanInput4" placeholder="Ketik jawaban di sini...">
+                                <div class="display-input" id="displayInput4">Tulis jawaban di sini...</div>
+                                <button class="keyboard-toggle" id="keyboardToggle4" onclick="showKeyboard('displayInput4')">
+                                    <i class="fas fa-font"></i> Gunakan Keyboard Aksara Jawa
+                                </button>
+                                <button class="check-btn" onclick="checkAnswer(4)">
+                                    <i class="fas fa-check"></i> Periksa
+                                </button>
+                            </div>
+                            <div class="feedback" id="feedback4"></div>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 5 -->
+                    <div class="soal-card" id="soal5">
+                        <div class="soal-header">
+                            <span class="soal-number">Soal 5</span>
+                            <span class="soal-point">Nilai: 10</span>
+                        </div>
+                        <div class="soal-content">
+                            <p>seka omahe sarah tekan kampus kuwi jarake <strong>12</strong> kilometer</p>
+                            <div class="jawaban-container">
+                                <input type="text" class="jawaban-input" id="jawabanInput5" placeholder="Ketik jawaban di sini...">
+                                <div class="display-input" id="displayInput5">Tulis jawaban di sini...</div>
+                                <button class="keyboard-toggle" id="keyboardToggle5" onclick="showKeyboard('displayInput5')">
+                                    <i class="fas fa-font"></i> Gunakan Keyboard Aksara Jawa
+                                </button>
+                                <button class="check-btn" onclick="checkAnswer(5)">
+                                    <i class="fas fa-check"></i> Periksa
+                                </button>
+                            </div>
+                            <div class="feedback" id="feedback5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gladhen-result">
+                    <div class="result-summary">
+                        <h3>Hasil Gladhen</h3>
+                        <div class="score-display">
+                            <span class="score-label">Total Nilai:</span>
+                            <span class="score-value" id="totalScore">0</span>
+                        </div>
+                        <button class="submit-btn" onclick="submitGladhen()">
+                            <i class="fas fa-paper-plane"></i> Kumpulkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showLayer('menu')">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- KEYBOARD AKSARA JAWA -->
+    <div class="keyboard-overlay" id="jawaKeyboard">
+        <div class="keyboard-container">
+            <div class="keyboard-header">
+                <h3><i class="fas fa-keyboard"></i> Keyboard Aksara Jawa</h3>
+                <div class="keyboard-tabs">
+                    <button class="tab-btn active" data-tab="nglegena">Nglegena</button>
+                    <button class="tab-btn" data-tab="pasangan">Pasangan</button>
+                    <button class="tab-btn" data-tab="sandhangan">Sandhangan</button>
+                    <button class="tab-btn" data-tab="angka">Wilangan</button>
+                </div>
+                <button class="keyboard-close" onclick="closeKeyboard()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Tab Nglegena -->
+            <div class="keyboard-tab-content active" id="tab-nglegena">
+                <div class="keyboard-grid">
+                    <button class="keyboard-key nglegena-key" data-key="ꦲ" data-name=>ꦲ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦤ" data-name=>ꦤ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦕ" data-name=>ꦕ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦫ" data-name=>ꦫ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦏ" data-name=>ꦏ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦢ" data-name=>ꦢ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦠ" data-name=>ꦠ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦱ" data-name=>ꦱ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦮ" data-name=>ꦮ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦭ" data-name=>ꦭ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦥ" data-name=>ꦥ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦝ" data-name=>ꦝ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦗ" data-name=>ꦗ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦪ" data-name=>ꦪ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦚ" data-name=>ꦚ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦩ" data-name=>ꦩ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦒ" data-name=>ꦒ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦧ" data-name=>ꦧ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦛ" data-name=>ꦛ</button>
+                    <button class="keyboard-key nglegena-key" data-key="ꦔ" data-name=>ꦔ</button>
+                </div>
+            </div>
+            
+            <!-- Tab Pasangan -->
+            <div class="keyboard-tab-content" id="tab-pasangan">
+                <div class="keyboard-grid">
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦲ" data-name=>꧀ꦲ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦤ" data-name=>꧀ꦤ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦕ" data-name=>꧀ꦕ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦫ" data-name=>꧀ꦫ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦏ" data-name=>꧀ꦏ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦢ" data-name=>꧀ꦢ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦠ" data-name=>꧀ꦠ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦱ" data-name=>꧀ꦱ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦮ" data-name=>꧀ꦮ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦭ" data-name=>꧀ꦭ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦥ" data-name=>꧀ꦥ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦝ" data-name=>꧀ꦝ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦗ" data-name=>꧀ꦗ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦪ" data-name=>꧀ꦪ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦚ" data-name=>꧀ꦚ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦩ" data-name=>꧀ꦩ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦒ" data-name=>꧀ꦒ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦧ" data-name=>꧀ꦧ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦛ" data-name=>꧀ꦛ</button>
+                    <button class="keyboard-key pasangan-key" data-key="꧀ꦔ" data-name=>꧀ꦔ</button>
+                </div>
+            </div>
+            
+            <!-- Tab Sandhangan -->
+            <div class="keyboard-tab-content" id="tab-sandhangan">
+                <div class="keyboard-grid">
+                    <button class="keyboard-key sandhangan-key" data-key="ꦶ" data-name=>ꦶ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦸ" data-name=>ꦸ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦺ" data-name=>ꦺ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦼ" data-name=>ꦼ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦁ" data-name=>ꦁ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦂ" data-name=>ꦂ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦃ" data-name=>ꦃ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦾ" data-name=>ꦾ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦿ" data-name=>ꦿ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦽ" data-name=>ꦽ</button>
+                    <button class="keyboard-key sandhangan-key" data-key="ꦺꦴ" data-name=>ꦺꦴ</button>
+                </div>
+            </div>
+            
+            <!-- Tab Angka -->
+            <div class="keyboard-tab-content" id="tab-angka">
+                <div class="keyboard-grid">
+                    <button class="keyboard-key angka-key" data-key="꧐" data-name=>꧐</button>
+                    <button class="keyboard-key angka-key" data-key="꧑" data-name=>꧑</button>
+                    <button class="keyboard-key angka-key" data-key="꧒" data-name=>꧒</button>
+                    <button class="keyboard-key angka-key" data-key="꧓" data-name=>꧓</button>
+                    <button class="keyboard-key angka-key" data-key="꧔" data-name=>꧔</button>
+                    <button class="keyboard-key angka-key" data-key="꧕" data-name=>꧕</button>
+                    <button class="keyboard-key angka-key" data-key="꧖" data-name=>꧖</button>
+                    <button class="keyboard-key angka-key" data-key="꧗" data-name=>꧗</button>
+                    <button class="keyboard-key angka-key" data-key="꧘" data-name=>꧘</button>
+                    <button class="keyboard-key angka-key" data-key="꧙" data-name=>꧙</button>
+                    <button class="keyboard-key angka-key" data-key="꧇" data-name=>꧇</button>
+                    <button class="keyboard-key angka-key" data-key="꧊" data-name=>꧊</button>
+                    <button class="keyboard-key angka-key" data-key="꧀" data-name=>꧀</button>
+                </div>
+            </div>
+            
+            <div class="keyboard-controls">
+                <button class="keyboard-btn space" onclick="insertSpace()">Spasi</button>
+                <button class="keyboard-btn backspace" onclick="backspace()">Hapus</button>
+                <button class="keyboard-btn enter" onclick="closeKeyboard()">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // VARIABEL GLOBAL
+        let currentDisplayInput = null;
+        const keyboardOverlay = document.getElementById('jawaKeyboard');
+        let currentTexts = {};
+        let scores = {};
+        let activeSoalId = null;
+        let currentInputMode = 'keyboard'; // 'keyboard' atau 'jawa'
+
+        // Inisialisasi teks untuk semua soal
+        for (let i = 1; i <= 5; i++) {
+            currentTexts[`displayInput${i}`] = '';
+            currentTexts[`jawabanInput${i}`] = '';
+            scores[i] = 0;
+        }
+
+        // FUNGSI SET INPUT MODE
+        function setInputMode(mode) {
+            currentInputMode = mode;
+            
+            // Update tombol opsi
+            document.querySelectorAll('.input-option-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.input-option-btn[onclick="setInputMode('${mode}')"]`).classList.add('active');
+            
+            // Update info
+            const infoElement = document.getElementById('input-mode-info');
+            if (mode === 'keyboard') {
+                infoElement.textContent = 'Mode: Menggunakan keyboard biasa. Ketik langsung di kolom jawaban.';
+                showKeyboardInputs();
+            } else {
+                infoElement.textContent = 'Mode: Menggunakan keyboard Aksara Jawa. Klik tombol "Gunakan Keyboard Aksara Jawa" untuk mengetik.';
+                showJawaInputs();
+            }
+        }
+
+        function showKeyboardInputs() {
+            // Sembunyikan display input dan tombol keyboard, tampilkan input biasa
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`displayInput${i}`).style.display = 'none';
+                document.getElementById(`jawabanInput${i}`).style.display = 'block';
+                document.getElementById(`keyboardToggle${i}`).classList.remove('visible');
+            }
+        }
+
+        function showJawaInputs() {
+            // Sembunyikan input biasa, tampilkan display input dan tombol keyboard
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`displayInput${i}`).style.display = 'flex';
+                document.getElementById(`jawabanInput${i}`).style.display = 'none';
+                document.getElementById(`keyboardToggle${i}`).classList.add('visible');
+            }
+        }
+
+        // FUNGSI LAYER MANAGEMENT
+        function showLayer(layerName) {
+            const layers = document.querySelectorAll('.layer');
+            layers.forEach(layer => {
+                layer.classList.remove('active');
+            });
+            document.getElementById(layerName).classList.add('active');
+            
+            // Scroll ke atas ketika pindah layer
+            window.scrollTo(0, 0);
+            
+            // Inisialisasi mode input ketika masuk ke gladhen
+            if (layerName === 'gladhen') {
+                setInputMode('keyboard');
+            }
+        }
+
+        // FUNGSI KEYBOARD - OPTIMIZED FOR MOBILE
+        function showKeyboard(inputId) {
+            currentDisplayInput = document.getElementById(inputId);
+            keyboardOverlay.classList.add('active');
+            
+            // Simpan ID soal yang aktif untuk scroll otomatis
+            activeSoalId = inputId.replace('displayInput', 'soal');
+            
+            // Scroll ke soal yang aktif
+            setTimeout(() => {
+                const activeSoal = document.getElementById(activeSoalId);
+                if (activeSoal) {
+                    activeSoal.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start',
+                        inline: 'nearest'
+                    });
+                }
+            }, 300);
+            
+            // Prevent body scroll when keyboard is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeKeyboard() {
+            keyboardOverlay.classList.remove('active');
+            currentDisplayInput = null;
+            activeSoalId = null;
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+            
+            // Scroll kembali ke input yang sedang aktif
+            if (currentDisplayInput) {
+                currentDisplayInput.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center',
+                    inline: 'nearest'
+                });
+            }
+        }
+
+        function insertCharacter(char) {
+            if (currentDisplayInput && currentTexts[currentDisplayInput.id] !== undefined) {
+                currentTexts[currentDisplayInput.id] += char;
+                updateDisplay();
+            }
+        }
+
+        function insertSpace() {
+            if (currentDisplayInput && currentTexts[currentDisplayInput.id] !== undefined) {
+                currentTexts[currentDisplayInput.id] += ' ';
+                updateDisplay();
+            }
+        }
+
+        function backspace() {
+            if (currentDisplayInput && currentTexts[currentDisplayInput.id] !== undefined) {
+                currentTexts[currentDisplayInput.id] = currentTexts[currentDisplayInput.id].slice(0, -1);
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            if (currentDisplayInput) {
+                const text = currentTexts[currentDisplayInput.id];
+                currentDisplayInput.textContent = text || "Tulis jawaban di sini...";
+                currentDisplayInput.scrollLeft = currentDisplayInput.scrollWidth;
+            }
+        }
+
+        // FUNGSI TAB SWITCHING
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.keyboard-tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(`tab-${tabName}`);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            const activeButton = document.querySelector(`[data-tab="${tabName}"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+            
+            // Scroll to top of keyboard content
+            const keyboardContainer = document.querySelector('.keyboard-container');
+            if (keyboardContainer) {
+                keyboardContainer.scrollTop = 0;
+            }
+        }
+
+        // FUNGSI GLADHEN
+        function checkAnswer(questionNumber) {
+            const feedback = document.getElementById(`feedback${questionNumber}`);
+            let answer = '';
+            
+            if (currentInputMode === 'keyboard') {
+                // Ambil jawaban dari input biasa
+                const inputElement = document.getElementById(`jawabanInput${questionNumber}`);
+                answer = inputElement.value.trim();
+                currentTexts[`jawabanInput${questionNumber}`] = answer;
+            } else {
+                // Ambil jawaban dari display input
+                answer = currentTexts[`displayInput${questionNumber}`] || '';
+            }
+            
+            // Validasi sederhana berdasarkan angka dalam soal
+            let isCorrect = false;
+            
+            switch(questionNumber) {
+                case 1:
+                    isCorrect = answer.includes('꧕') && answer.includes('꧓') && answer.includes('꧒');
+                    break;
+                case 2:
+                    isCorrect = answer.includes('꧑꧕') && answer.includes('꧗');
+                    break;
+                case 3:
+                    isCorrect = answer.includes('꧒꧕') && answer.includes('꧑꧘') && answer.includes('꧑꧒');
+                    break;
+                case 4:
+                    isCorrect = answer.includes('꧑꧕') && answer.includes('꧔꧕');
+                    break;
+                case 5:
+                    isCorrect = answer.includes('꧑꧒');
+                    break;
+            }
+            
+            if (answer === '') {
+                feedback.className = "feedback feedback-incorrect";
+                feedback.innerHTML = '<i class="fas fa-times-circle"></i> Silakan tulis jawaban terlebih dahulu';
+                feedback.style.display = 'block';
+                scores[questionNumber] = 0;
+            } else if (isCorrect) {
+                feedback.className = "feedback feedback-correct";
+                feedback.innerHTML = '<i class="fas fa-check-circle"></i> Jawaban benar! +10 poin';
+                feedback.style.display = 'block';
+                scores[questionNumber] = 10;
+            } else {
+                feedback.className = "feedback feedback-incorrect";
+                feedback.innerHTML = '<i class="fas fa-times-circle"></i> Jawaban belum tepat, coba lagi!';
+                feedback.style.display = 'block';
+                scores[questionNumber] = 0;
+            }
+            
+            updateTotalScore();
+        }
+
+        function updateTotalScore() {
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                total += scores[i];
+            }
+            document.getElementById('totalScore').textContent = total;
+        }
+
+        function submitGladhen() {
+            const totalScore = document.getElementById('totalScore').textContent;
+            alert(`Gladhen telah dikumpulkan!\nTotal Nilai: ${totalScore}/50`);
+        }
+
+        // EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab button event listeners
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchTab(this.getAttribute('data-tab'));
+                });
+            });
+
+            // Keyboard key event listeners
+            document.querySelectorAll('.keyboard-key[data-key]').forEach(key => {
+                key.addEventListener('click', function() {
+                    const char = this.getAttribute('data-key');
+                    insertCharacter(char);
+                });
+            });
+
+            // Close keyboard when clicking outside
+            keyboardOverlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeKeyboard();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (currentDisplayInput && e.key === 'Escape') {
+                    closeKeyboard();
+                }
+            });
+
+            // Initialize display inputs
+            for (let i = 1; i <= 5; i++) {
+                const displayElement = document.getElementById(`displayInput${i}`);
+                if (displayElement) {
+                    displayElement.textContent = "Tulis jawaban di sini...";
+                }
+            }
+        });
+
+        // Prevent zoom on double tap
+        document.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        // Touch event handlers for better mobile experience
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('gesturechange', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('gestureend', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
